@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Priyan Patel — Data &amp; Software Developer</title>
+<meta name="description" content="Priyan Patel — data and software developer, founder of Arkin. Final-year University of Waterloo student, graduating December 2026." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FBFAF6;
+    --paper-2: #F3F1EA;
+    --ink: #14233F;
+    --ink-soft: #4A586E;
+    --muted: #8A93A3;
+    --accent: #0E8C6A;
+    --accent-deep: #0A6B51;
+    --line: rgba(20, 35, 63, 0.12);
+    --maxw: 1080px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  .mono {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251, 250, 246, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .monogram {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
+    color: var(--ink); text-decoration: none;
+  }
+  .monogram span { color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem; letter-spacing: 0.04em;
+    color: var(--ink-soft); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 640px) { .nav-links a:not(.nav-cta) { display: none; } }
+  .nav-cta {
+    border: 1px solid var(--ink); border-radius: 999px;
+    padding: 7px 16px !important; color: var(--ink) !important;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--ink); color: var(--paper) !important; }
+
+  /* ---- Hero ---- */
+  header.hero { position: relative; padding: 110px 0 90px; overflow: hidden; }
+  .hero-plot {
+    position: absolute; inset: auto 0 0 0; width: 100%; height: 62%;
+    z-index: 0; opacity: 0.9; pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 9vw, 6.4rem);
+    line-height: 0.96; letter-spacing: -0.03em;
+    margin: 18px 0 0;
+  }
+  .hero .lede {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    color: var(--ink-soft); max-width: 30ch; margin-top: 22px;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    margin-top: 30px; font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82rem; color: var(--ink-soft);
+  }
+  .meta-row .dot { color: var(--accent); margin-right: 8px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.82rem;
+    letter-spacing: 0.03em; text-decoration: none;
+    padding: 12px 22px; border-radius: 999px; transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-deep); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* ---- Sections ---- */
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 46px; }
+  .sec-head h2 {
+    font-family: "Space Grotesk", sans-serif; font-weight: 600;
+    font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.02em;
+    margin-top: 10px;
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .about-grid p { font-size: 1.08rem; color: var(--ink-soft); }
+  .about-grid p + p { margin-top: 16px; }
+  @media (max-width: 740px) { .about-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* ---- Experience timeline ---- */
+  .xp { display: grid; grid-template-columns: 64px 1fr; gap: 0 24px; }
+  .xp-row { display: contents; }
+  .xp-num {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.8rem;
+    color: var(--accent); padding-top: 26px;
+  }
+  .xp-item {
+    padding: 26px 0; border-top: 1px solid var(--line);
+  }
+  .xp-item:first-of-type { border-top: none; }
+  .xp-item .role {
+    font-family: "Space Grotesk", sans-serif; font-weight: 600;
+    font-size: 1.22rem;
+  }
+  .xp-item .org { color: var(--accent-deep); font-weight: 500; }
+  .xp-item .when {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.78rem;
+    color: var(--muted); margin: 4px 0 10px;
+  }
+  .xp-item p { color: var(--ink-soft); max-width: 60ch; }
+
+  /* ---- Projects ---- */
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 740px) { .proj-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--paper-2); border: 1px solid var(--line);
+    border-radius: 14px; padding: 26px; transition: transform 0.2s, border-color 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card h3 {
+    font-family: "Space Grotesk", sans-serif; font-weight: 600;
+    font-size: 1.3rem; margin-bottom: 8px;
+  }
+  .card p { color: var(--ink-soft); font-size: 0.98rem; flex: 1; }
+  .stack { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0; }
+  .tag {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.7rem;
+    background: rgba(14, 140, 106, 0.1); color: var(--accent-deep);
+    padding: 4px 9px; border-radius: 6px;
+  }
+  .card a.repo {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.78rem;
+    color: var(--ink); text-decoration: none; align-self: flex-start;
+    border-bottom: 1px solid var(--accent); padding-bottom: 1px;
+  }
+  .card a.repo:hover { color: var(--accent); }
+
+  /* ---- Skills ---- */
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  @media (max-width: 740px) { .skills-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+  .skill-col h4 {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-deep);
+    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .skill-col ul { list-style: none; }
+  .skill-col li { color: var(--ink-soft); font-size: 0.95rem; padding: 3px 0; }
+
+  /* ---- Footer ---- */
+  footer { padding: 84px 0 60px; border-top: 1px solid var(--line); }
+  footer h2 {
+    font-family: "Space Grotesk", sans-serif; font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -0.03em;
+  }
+  footer .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  footer .meta {
+    margin-top: 50px; font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74rem; color: var(--muted);
+  }
+
+  /* ---- Reveal animation ---- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .plot-line { stroke-dasharray: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="monogram">Priyan<span>.</span>Patel</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero-plot" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0E8C6A" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#0E8C6A" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path id="area" fill="url(#fill)"
+      d="M0,300 L80,288 L180,300 L280,255 L380,268 L480,210 L580,222 L680,160 L780,176 L880,120 L980,132 L1080,70 L1200,52 L1200,360 L0,360 Z" />
+    <path class="plot-line" fill="none" stroke="#0E8C6A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+      d="M0,300 L80,288 L180,300 L280,255 L380,268 L480,210 L580,222 L680,160 L780,176 L880,120 L980,132 L1080,70 L1200,52" />
+  </svg>
+  <div class="wrap">
+    <p class="mono">Data / Software Developer</p>
+    <h1>Priyan<br />Patel</h1>
+    <p class="lede">I build tools across data, web, and AI.</p>
+    <div class="meta-row">
+      <span><span class="dot">▸</span>Waterloo, ON</span>
+      <span><span class="dot">▸</span>Graduating Dec 2026</span>
+      <span><span class="dot">▸</span>US PR + Canadian, no sponsorship</span>
+    </div>
+    <div class="cta-row">
+      <a href="#work" class="btn btn-primary">View work</a>
+      <a href="https://github.com/Priyxn04" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:patelpriyan04@gmail.com" class="btn btn-ghost">Email</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid reveal">
+      <div>
+        <p class="mono">About</p>
+        <h2 style="font-family:'Space Grotesk';font-weight:600;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-0.02em;margin-top:10px;">Quantitative by training, builder by habit.</h2>
+      </div>
+      <div>
+        <p>I'm a final-year University of Waterloo student graduating in December 2026, with two completed co-ops in data analytics and software development. I like turning messy problems into clean, useful tools, whether that's a data pipeline, a full-stack app, or an automation script.</p>
+        <p>Alongside school I run Arkin, a web development agency that builds custom sites with AI integrations for local businesses. I work mostly in Python, SQL, and TypeScript, and I care about output that is accurate, fast, and easy to use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono">Experience</p>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="xp reveal">
+      <div class="xp-row">
+        <div class="xp-num">01</div>
+        <div class="xp-item">
+          <div class="role">Founder &middot; <span class="org">Arkin</span></div>
+          <div class="when">2024 – Present &middot; Waterloo, ON</div>
+          <p>Web development agency building custom sites with AI integrations for local businesses. I handle everything from client outreach and scoping to design, build, and deployment.</p>
+        </div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-num">02</div>
+        <div class="xp-item">
+          <div class="role">Data Analyst, Co-op &middot; <span class="org">Tekleaders</span></div>
+          <div class="when">Sep 2024 – Apr 2025</div>
+          <p>Built and maintained ETL workflows in SQL, developed Tableau dashboards for stakeholder reporting, and ran data validation to keep reporting accurate.</p>
+        </div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-num">03</div>
+        <div class="xp-item">
+          <div class="role">Software Developer, Co-op &middot; <span class="org">Atlantis IT Group</span></div>
+          <div class="when">Feb 2024 – May 2024</div>
+          <p>Contributed to application development across the stack, working on features and fixes within an existing codebase.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono">Selected Projects</p>
+      <h2>Things I've built</h2>
+    </div>
+    <div class="proj-grid reveal">
+      <div class="card">
+        <h3>JobFlow AI</h3>
+        <p>A full-stack, AI-powered job-application tool that ingests postings, scores fit against your resume with semantic search, and tailors application materials. Runs on a local Ollama stack with pgvector.</p>
+        <div class="stack">
+          <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Neon / pgvector</span><span class="tag">Ollama</span>
+        </div>
+        <a class="repo" href="https://github.com/Priyxn04/jobflow-ai" target="_blank" rel="noopener">View repo →</a>
+      </div>
+      <div class="card">
+        <h3>Order Autofill</h3>
+        <p>A Chrome extension that reads an order-list photo and a catalog PDF, matches each item to its product code with multimodal AI, and auto-fills a B2B ordering cart.</p>
+        <div class="stack">
+          <span class="tag">Chrome MV3</span><span class="tag">JavaScript</span><span class="tag">Claude API</span>
+        </div>
+        <a class="repo" href="https://github.com/Priyxn04/order-autofill" target="_blank" rel="noopener">View repo →</a>
+      </div>
+      <div class="card">
+        <h3>Stock Market Data Pipeline</h3>
+        <p>A data pipeline for collecting, storing, and analyzing equity market data, with automation experiments built on the Charles Schwab API.</p>
+        <div class="stack">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">AWS</span>
+        </div>
+        <a class="repo" href="https://github.com/Priyxn04" target="_blank" rel="noopener">More on GitHub →</a>
+      </div>
+      <div class="card">
+        <h3>Arkin</h3>
+        <p>Client work through my agency: custom marketing sites with booking flows and AI-assisted features for small businesses.</p>
+        <div class="stack">
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">AI Integrations</span>
+        </div>
+        <a class="repo" href="https://arkinflow.com" target="_blank" rel="noopener">Visit arkinflow.com →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono">Toolkit</p>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <ul><li>Python</li><li>SQL</li><li>JavaScript</li><li>TypeScript</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Data &amp; Analytics</h4>
+        <ul><li>Tableau</li><li>Power BI</li><li>Pandas</li><li>NumPy</li><li>Excel</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Web &amp; Cloud</h4>
+        <ul><li>React</li><li>Node.js</li><li>Next.js</li><li>PostgreSQL</li><li>AWS</li></ul>
+      </div>
+      <div class="skill-col">
+        <h4>Certifications</h4>
+        <ul><li>Azure AZ-900</li><li>Azure AI-900</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="mono reveal">Contact</p>
+    <h2 class="reveal">Let's build something.</h2>
+    <div class="contact-links reveal">
+      <a href="mailto:patelpriyan04@gmail.com" class="btn btn-primary">patelpriyan04@gmail.com</a>
+      <a href="https://www.linkedin.com/in/priyan-patel-7844731b4/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Priyxn04" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="meta">Priyan Patel &middot; Waterloo, ON &middot; Open to Fall/Winter co-op and full-time roles</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Animate the hero plot line drawing in
+  const line = document.querySelector(".plot-line");
+  if (line && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const len = line.getTotalLength();
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = len;
+    requestAnimationFrame(() => {
+      line.style.transition = "stroke-dashoffset 2s ease-out 0.2s";
+      line.style.strokeDashoffset = "0";
+    });
+  }
+</script>
+</body>
+</html>
